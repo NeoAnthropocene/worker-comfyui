@@ -44,6 +44,3 @@ case $MODEL_TYPE in
     exit 1
     ;;
 esac
-
-# Copy models from stage 2 to the final image
-COPY --from=downloader /comfyui/models /comfyui/models

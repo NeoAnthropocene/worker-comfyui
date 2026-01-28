@@ -1,6 +1,8 @@
 services:
-  comfyui-worker:
-    build: .
+  nunchaku:
+    build:
+      context: .
+      dockerfile: Dockerfile
     pull_policy: never
     deploy:
       resources:
@@ -8,12 +10,13 @@ services:
           devices:
             - driver: nvidia
               count: all
-              capabilities: [gpu]
+              capabilities: [ gpu ]
     environment:
-      - SERVE_API_LOCALLY=true
+      - SERVE_API_LOCALLY=true # Expose ComfyUI for local UI testing
     ports:
       - "8000:8000"
-      - "8188:8188"
+      - "8188:8188" # Expose ComfyUI for local UI testing
     volumes:
       - ./data/comfyui/output:/comfyui/output
+      - ./data/comfyui/workflows:/comfyui/user/default/workflows
       - ./data/runpod-volume:/runpod-volume
